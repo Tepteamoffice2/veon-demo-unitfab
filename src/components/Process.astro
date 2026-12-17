@@ -1,0 +1,90 @@
+---
+import Section from "./Section.astro";
+import { NBSP } from "../data/site";
+---
+<Section id="process" class="process on-dark section" label="Як ми працюємо">
+  <div class="container">
+    <h2>Ціна не змінюється після договору</h2>
+    <p class="process__lead">Ви не будуєте, а замовляєте: обираєте модель, підписуєте договір, а далі будинок робимо ми.</p>
+
+    <ol class="tl" data-fill>
+      <li class="tl__item tl__item--1">
+        <span class="tl__rail"><i class="tl__dot"></i></span>
+        <h3>Вибір моделі</h3>
+        <p class="muted">Обираєте будинок із ряду моделей — разом із менеджером.</p>
+      </li>
+      <li class="tl__item tl__item--2">
+        <span class="tl__rail"><i class="tl__dot"></i><i class="tl__seg"><i class="tl__fill"></i></i></span>
+        <h3>Договір із твердою ціною</h3>
+        <p class="muted">Сума фіксується в договорі й не змінюється.</p>
+        <p class="tl__big">3{NBSP}місяці у цеху</p>
+      </li>
+      <li class="tl__item tl__item--3">
+        <span class="tl__rail"><i class="tl__dot"></i></span>
+        <h3>Доставка на ділянку</h3>
+        <p class="muted">Готовий будинок привозимо до вас.</p>
+      </li>
+    </ol>
+
+    <div class="pn">
+      <div class="pn__col pn__col--in">
+        <h3>Що входить у ціну</h3>
+        <ul>
+          <li><b>Shelter, Barn 80</b> — повне внутрішнє оздоблення.</li>
+          <li><b>Flathouse, U2, U3</b> — будинок під оздоблення.</li>
+          <li><b>Готельні моделі</b> — повне оздоблення, ціна фіксується в договорі.</li>
+        </ul>
+      </div>
+      <div class="pn__col pn__col--you">
+        <h3>Що потрібно від вас</h3>
+        <ul>
+          <li>Ділянка, на яку привезуть готовий будинок.</li>
+          <li>Основа: будинок можна встановити на бетонну плиту.</li>
+          <li>Вибір планування — у кожної моделі є кілька варіантів.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .process__lead { margin-top: 24px; max-width: 32em; color: var(--color-on-graphite-muted); }
+  .process h2 { max-width: 16em; }
+  .tl { margin-top: clamp(40px, 6vw, 80px); display: grid; gap: 0; }
+  .tl__item { position: relative; padding: 0 0 40px 40px; }
+  .tl__item:last-child { padding-bottom: 0; }
+  .tl__rail { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; }
+  .tl__dot { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-accent); }
+  .tl__item--1 .tl__rail::after { content: ""; position: absolute; left: 7px; top: 22px; bottom: 0; width: 2px; background: var(--color-muted); }
+  .tl__seg { position: absolute; left: 2px; top: 22px; bottom: 0; width: 12px; background: var(--color-accent-soft); border-radius: 1px; overflow: hidden; }
+  .tl__fill { position: absolute; inset: 0; background: var(--color-accent); transform-origin: top; transform: scaleY(1); }
+  :global(.js) .tl:not(.is-filled) .tl__fill { transform: scaleY(0); }
+  .tl.is-filled .tl__fill { transition: transform 900ms var(--ease-out) 150ms; }
+  .tl__item h3 { font-size: var(--fs-h3); margin-bottom: 8px; }
+  .tl__item p { max-width: 26em; }
+  .tl__big { margin-top: 12px; font: 600 var(--fs-figure)/1 var(--font-display); letter-spacing: -0.03em; color: var(--color-accent); }
+  .pn { margin-top: clamp(48px, 6vw, 96px); display: grid; gap: 40px; border-top: 1px solid var(--color-line-dark); padding-top: 40px; }
+  .pn h3 { margin-bottom: 20px; }
+  .pn ul { display: grid; gap: 16px; }
+  .pn li { padding-left: 20px; position: relative; max-width: 34em; }
+  .pn li::before { content: ""; position: absolute; left: 0; top: .7em; width: 8px; height: 2px; background: var(--color-accent); }
+  .pn b { font-weight: 600; }
+
+  @media (min-width: 900px) {
+    .tl { grid-template-columns: 22% 56% 22%; }
+    .tl__item { padding: 44px 24px 0 0; }
+    .tl__item--3 { padding-right: 0; }
+    .tl__rail { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 16px; }
+    .tl__dot { top: 0; }
+    .tl__item--1 .tl__rail::after { left: 22px; right: 0; top: 7px; bottom: auto; width: auto; height: 2px; }
+    .tl__seg { left: 22px; right: 0; top: 2px; bottom: auto; width: auto; height: 12px; }
+    .tl__fill { transform-origin: left; transform: scaleX(1); }
+    :global(.js) .tl:not(.is-filled) .tl__fill { transform: scaleX(0); }
+    .tl__item--2 .tl__rail .tl__seg { right: -1px; }
+    .pn { grid-template-columns: 5fr 7fr; column-gap: var(--gutter); }
+    .pn__col--you { padding-left: clamp(0px, 4vw, 64px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl .tl__fill { transition: none; transform: none !important; }
+  }
+</style>

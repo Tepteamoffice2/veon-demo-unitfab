@@ -1,0 +1,10 @@
+---
+import { BASE, images } from "../data/site";
+interface Props { name: string; alt: string; sizes: string; loading?: "lazy" | "eager"; priority?: boolean; class?: string; style?: string; }
+const { name, alt, sizes, loading = "lazy", priority = false, class: cls, style } = Astro.props;
+const m = images[name];
+const srcset = m.widths.map((w) => `${BASE}/img/${name}-${w}.webp ${w}w`).join(", ");
+const src = `${BASE}/img/${name}-${m.widths.includes(1280) ? 1280 : m.widths[m.widths.length - 1]}.webp`;
+---
+<img class={cls} style={style} src={src} srcset={srcset} sizes={sizes} width={m.w} height={m.h} alt={alt}
+  loading={priority ? "eager" : loading} decoding={priority ? "sync" : "async"} fetchpriority={priority ? "high" : undefined} />

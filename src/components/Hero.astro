@@ -1,0 +1,102 @@
+---
+import Section from "./Section.astro";
+import Img from "./Img.astro";
+import Icon from "./Icon.astro";
+import { contacts, NBSP } from "../data/site";
+const MIN = 15, MAX = 133, MARK = 54;
+const pct = (v: number) => ((v - MIN) / (MAX - MIN)) * 100;
+const ticks: { v: number; major: boolean }[] = [];
+for (let v = 20; v < MAX; v += 5) ticks.push({ v, major: v % 10 === 0 });
+---
+<Section id="hero" rec="R-001,R-007,R-009,R-016,SEO-R001,SEO-R007,G-R004,S-R006" class="hero" label="Головний екран">
+  <div class="container hero__in">
+    <figure class="hero__fig">
+      <Img name="hero" priority sizes="(min-width: 1440px) 1360px, calc(100vw - 2 * clamp(20px, 5vw, 80px))" class="hero__img" alt="Готовий будинок Shelter із дерев'яною терасою серед сосен на снігу" />
+      <div class="ruler" aria-hidden="true">
+        <div class="ruler__line"></div>
+        <div class="ruler__ticks">
+          {ticks.map((t) => <i class:list={["ruler__tick", { "ruler__tick--major": t.major }]} style={`left:${pct(t.v)}%`}></i>)}
+        </div>
+        <span class="ruler__end ruler__end--min">15{NBSP}м²</span>
+        <span class="ruler__end ruler__end--max">133{NBSP}м²</span>
+        <div class="ruler__mark" style={`left:${pct(MARK)}%`}>
+          <span class="ruler__stem"></span>
+          <span class="ruler__chip"><b>Shelter · 54{NBSP}м²</b><small>оздоблення включено</small></span>
+        </div>
+      </div>
+      <figcaption class="visually-hidden">Розмірна лінія: моделі UnitFab від 15 до 133 м², Shelter — 54 м².</figcaption>
+    </figure>
+
+    <div class="hero__text">
+      <h1>Модульний будинок, який ви замовляєте, а не будуєте</h1>
+    </div>
+
+    <div class="hero__offer">
+      <p class="hero__from"><span class="hero__from-label">Shelter, 54{NBSP}м² · від</span> <span class="fig hero__price">49{NBSP}500{NBSP}$</span> <span class="hero__terms"><b>3 місяці</b> у цеху, ціна фіксується в договорі, готовий будинок привозимо на вашу ділянку</span></p>
+      <div class="hero__cta">
+        <a class="btn btn--lg hero__call" href={`tel:${contacts.phoneMain.tel}`}><Icon name="phone" size={20} class="icon" />Подзвонити</a>
+        <a class="btn btn--lg btn--line hero__wa" href={contacts.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} class="icon" />WhatsApp</a>
+        <a class="link hero__models" href="#models">Обрати модель за площею</a>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .hero { padding-top: clamp(12px, 2vw, 24px); padding-bottom: var(--section-y); }
+  .hero__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  /* 390: text first, photo below */
+  .hero__text { order: 1; padding-top: 16px; }
+  .hero__offer { order: 2; }
+  .hero__fig { order: 3; margin: 32px 0 0; }
+  .hero__fig :global(.hero__img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 28% 60%; }
+  .hero__from { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+  .hero__from-label { font-size: var(--fs-small); color: var(--color-muted); }
+  .hero__price { font-size: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .hero__terms { display: block; flex-basis: 100%; margin-top: 8px; color: var(--color-muted); font-size: var(--fs-small); }
+  .hero__terms b { color: var(--color-text); font-weight: 600; }
+  .hero__cta { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hero__cta .btn { padding-inline: 12px; }
+  .hero__models { grid-column: 1 / -1; display: none; width: fit-content; min-height: 44px; align-items: center; }
+
+  .ruler { position: relative; margin-top: 16px; height: 78px; }
+  .ruler__line { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--color-text); transform-origin: left center; animation: ruler-draw 800ms var(--ease-out) 150ms both; }
+  .ruler__ticks { position: absolute; inset: 0 0 auto 0; height: 10px; }
+  .ruler__tick { position: absolute; top: 0; width: 1px; height: 5px; background: var(--color-text); opacity: .7; transform: scaleY(1); transform-origin: top; animation: ruler-tick 400ms var(--ease-out) 600ms both; }
+  .ruler__tick--major { height: 9px; opacity: 1; }
+  .ruler__end { position: absolute; top: 14px; font: 500 .875rem/1 var(--font-body); color: var(--color-text); }
+  .ruler__end--min { left: 0; }
+  .ruler__end--max { right: 0; }
+  .ruler__mark { position: absolute; top: 0; animation: ruler-mark 300ms var(--ease-out) 950ms both; }
+  .ruler__stem { position: absolute; left: 0; top: 0; width: 2px; height: 36px; background: var(--color-text); }
+  .ruler__chip { position: absolute; left: 0; top: 36px; display: grid; gap: 2px; padding: 8px 12px; background: var(--color-accent); color: var(--color-text); border-radius: var(--radius); white-space: nowrap; }
+  .ruler__chip b { font: 600 .9375rem/1.1 var(--font-display); }
+  .ruler__chip small { font-size: .8125rem; line-height: 1.1; }
+  /* minor ticks hidden on the phone: simplified ruler */
+  .ruler__tick:not(.ruler__tick--major) { display: none; }
+
+  @keyframes ruler-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes ruler-tick { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+  @keyframes ruler-mark { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  @media (min-width: 600px) {
+    .ruler__tick:not(.ruler__tick--major) { display: block; }
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-top: 16px; }
+    .hero__in { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .hero__fig { order: 1; grid-column: 1 / -1; margin: 0; }
+    .hero__text { order: 2; grid-column: 1 / span 7; padding-top: 32px; }
+    .hero__offer { order: 3; grid-column: 8 / span 5; padding-left: clamp(0px, 5vw, 72px); padding-top: 32px; }
+    .hero__fig :global(.hero__img) { aspect-ratio: auto; height: clamp(300px, 25vw, 372px); object-position: 30% 45%; }
+    .hero__from { margin-top: 0; flex-direction: column; gap: 4px; }
+    .hero__terms { flex-basis: auto; }
+    .hero__cta { grid-template-columns: auto auto; justify-content: start; margin-top: 28px; row-gap: 20px; }
+    .hero__wa { display: none; }
+    .hero__models { display: inline-flex; }
+    .ruler__chip small { font-size: .875rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ruler__line, .ruler__tick, .ruler__mark { animation: none; }
+  }
+</style>

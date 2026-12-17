@@ -1,0 +1,55 @@
+/* Hallmark · shape: custom (індекс + шкала) · genre: modern-minimal · theme: custom · job: buy · idea: "Будинок як виріб заводу: модель, її площа, ціна і строк, увесь ряд на одній шкалі м²" · vibe: "точний, світлий, заводський, конкретний, спокійний"
+ * paper: #E8EBEA · accent: #5BB8E6 · display: Geologica · body: Onest · hero: фотострічка Shelter з розмірною лінією 15–133 м², під нею H1 зліва і ціна з дзвінком справа · nav: логотип, п'ять якорів, табличка телефону · footer: графітова смуга з каналами і слотом реквізитів · imagery: client photos · signature: шкала площ
+ * axes: light/grotesk-sans/chromatic-blue · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Waiver (concept.md): --color-surface is pure #FFFFFF by design: form and the rent band are the only white surfaces against the cool grey paper. */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, motion is limited to the ruler, scale and process segment by design */
+/* Geologica + Onest replace Fixel (decision of the lead, concept.md). */
+:root {
+  /* colour */
+  --color-bg: #E8EBEA;
+  --color-surface: #FFFFFF;
+  --color-text: #14181B;
+  --color-muted: #4F5A60;
+  --color-line: #C9D0CF;
+  --color-accent: #5BB8E6;
+  --color-accent-hover: #4AA9D8;
+  --color-link: #0A6A99;
+  --color-focus: #0A6A99;
+  --color-graphite: #14181B;
+  --color-on-graphite: #E8EBEA;
+  --color-on-graphite-muted: #A9B4B9;
+  --color-error: #B3261E;
+  --color-placeholder: #C9D0CF;
+  --color-accent-ink: #14181B;
+  --color-hover-light: rgba(20, 24, 27, .08);
+  --color-hover-dark: rgba(232, 235, 234, .1);
+  --color-line-dark: #2F383D;
+  --color-graphite-hover: #2A3237;
+  --color-accent-soft: rgba(91, 184, 230, .22);
+
+  /* type */
+  --font-display: "Geologica Variable", "Geologica", system-ui, "Segoe UI", sans-serif;
+  --font-body: "Onest Variable", "Onest", system-ui, "Segoe UI", sans-serif;
+  --fs-h1: clamp(2.375rem, 1.25rem + 3.6vw, 4.5rem);
+  --fs-h2: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+  --fs-figure: clamp(2.5rem, 1.4rem + 3.2vw, 4rem);
+  --fs-h3: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  --fs-text: clamp(1.0625rem, 1.03rem + 0.1vw, 1.125rem);
+  --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+
+  /* shape and motion */
+  --radius: 2px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+
+  /* layout */
+  --space: clamp(20px, 5vw, 80px);
+  --container: 1360px;
+  --gutter: 24px;
+  --header-h: 64px;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px; --s9: 160px;
+  --section-y: clamp(64px, 8vw + 24px, 144px);
+}
+@media (min-width: 1024px) { :root { --header-h: 72px; } }
+
+html, body { overflow-x: clip; }

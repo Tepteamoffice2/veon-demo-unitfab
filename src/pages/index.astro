@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Models from "../components/Models.astro";
+import Process from "../components/Process.astro";
+import Hotels from "../components/Hotels.astro";
+import Proof from "../components/Proof.astro";
+import Rent from "../components/Rent.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import StickyBar from "../components/StickyBar.astro";
+import { contacts, models } from "../data/site";
+
+const title = "Модульні будинки від 49 500 $ за 3 місяці | UnitFab, Київ";
+const description = "Префаб-будинки заводської готовності від 15 до 133 м²: тверда ціна в договорі, 3 місяці виробництва, доставка на ділянку. Консультація: 093 170 00 42";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "UnitFab",
+      telephone: [contacts.phoneMain.tel, contacts.phonePartner.tel],
+      email: contacts.email,
+    },
+    {
+      "@type": "ItemList",
+      itemListElement: models
+        .filter((m) => m.price && ["shelter", "flathouse", "u2", "barn80"].includes(m.id))
+        .map((m, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Product",
+            name: m.name,
+            description: `${m.kind}, ${m.area}`,
+            offers: { "@type": "Offer", priceCurrency: "USD", price: String(m.price) },
+          },
+        })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Models />
+  <Process />
+  <Hotels />
+  <Proof />
+  <Rent />
+  <Contact />
+  <StickyBar slot="footer" />
+  <Footer slot="footer" />
+</Base>

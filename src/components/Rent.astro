@@ -1,0 +1,43 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Img from "./Img.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<Section id="rent" rec="R-014" class="rent section--tight" label="Оренда">
+  <div class="container rent__in">
+    <figure class="rent__fig">
+      <Img name="imagine" sizes="(min-width: 1024px) 50vw, 100vw" alt="Дзеркальний будиночок Unitfab Imagine на природі" />
+    </figure>
+    <div class="rent__text">
+      <h2>Поживіть в Imagine перед покупкою</h2>
+      <ul class="rent__facts">
+        <li>Васильківські Карпати</li>
+        <li>Ферма Sheepland</li>
+        <li>~35{" "}хв від Києва</li>
+      </ul>
+      <div class="rent__cta">
+        <a class="btn btn--lg" href={`tel:${contacts.phoneMain.tel}`}><Icon name="phone" size={20} class="icon" />Забронювати дзвінком</a>
+        <FutureLink note="Розділ у розробці">Сторінка оренди</FutureLink>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .rent { background: var(--color-surface); }
+  .rent__in { display: grid; gap: 32px; align-items: center; }
+  .rent__fig { margin: 0; }
+  .rent__fig :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .rent h2 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); }
+  .rent__facts { margin-top: 24px; display: grid; }
+  .rent__facts li { padding: 12px 0; border-top: 1px solid var(--color-line); font-weight: 500; }
+  .rent__facts li:last-child { border-bottom: 1px solid var(--color-line); }
+  .rent__cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
+  @media (min-width: 1024px) {
+    .rent__in { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .rent__fig { grid-column: 1 / span 6; }
+    .rent__text { grid-column: 8 / span 5; }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import { contacts, BASE } from "../data/site";
+import Icon from "./Icon.astro";
+const nav = [
+  { href: "#models", label: "Моделі" },
+  { href: "#process", label: "Як ми працюємо" },
+  { href: "#hotels", label: "Для готелів" },
+  { href: "#proof", label: "Про нас" },
+  { href: "#rent", label: "Оренда" },
+];
+---
+<header class="hdr" data-rec="R-008">
+  <div class="container hdr__in">
+    <a class="hdr__logo" href="#top" aria-label="UnitFab — на початок сторінки">
+      <img src={`${BASE}/img/logo.svg`} width="301" height="78" alt="UnitFab" />
+    </a>
+    <nav class="hdr__nav" aria-label="Основна навігація">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="hdr__phone btn" href={`tel:${contacts.phoneMain.tel}`}>
+      <Icon name="phone" size={18} class="icon" />
+      <span class="hdr__phone-text"><span class="hdr__phone-label">Подзвонити</span> <span class="hdr__phone-num">{contacts.phoneMain.label}</span></span>
+    </a>
+    <a class="hdr__tel-icon" href={`tel:${contacts.phoneMain.tel}`} aria-label={`Подзвонити ${contacts.phoneMain.label}`}><Icon name="phone" size={22} /></a>
+    <details class="menu">
+      <summary class="menu__btn" aria-label="Меню">
+        <Icon name="menu" size={24} class="menu__open" />
+        <Icon name="close" size={24} class="menu__close" />
+      </summary>
+      <div class="menu__panel">
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+        <div class="menu__cta">
+          <a class="btn" href={`tel:${contacts.phoneMain.tel}`}><Icon name="phone" size={18} class="icon" />Подзвонити</a>
+          <a class="btn btn--line" href={contacts.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} class="icon" />WhatsApp</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: var(--color-bg); }
+  .hdr__in { height: 100%; display: flex; align-items: center; gap: 12px; }
+  .hdr__logo { display: block; margin-right: auto; flex: none; border-radius: var(--radius); }
+  .hdr__logo img { width: 112px; height: auto; }
+  .hdr__nav { display: none; }
+  .hdr__nav ul { display: flex; gap: clamp(16px, 2.2vw, 36px); }
+  .hdr__nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; font-size: 1rem; position: relative; white-space: nowrap; border-radius: var(--radius); }
+  .hdr__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1.5px; background: var(--color-text); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out); }
+  .hdr__nav a:hover::after { transform: scaleX(1); }
+  .hdr__phone { display: none; }
+  .hdr__tel-icon, .menu__btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); background: var(--color-accent); color: var(--color-text); text-decoration: none; transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+  .hdr__tel-icon:hover, .menu__btn:hover { background: var(--color-accent-hover); }
+  .hdr__tel-icon:active, .menu__btn:active { transform: scale(.96); }
+  .menu__btn { background: transparent; box-shadow: inset 0 0 0 1.5px var(--color-text); cursor: pointer; list-style: none; }
+  .menu__btn::-webkit-details-marker { display: none; }
+  .menu__btn:hover { background: var(--color-hover-light); }
+  .menu :global(.menu__close) { display: none; }
+  .menu[open] :global(.menu__close) { display: block; }
+  .menu[open] :global(.menu__open) { display: none; }
+  .menu__panel { position: absolute; left: 0; right: 0; top: var(--header-h); background: var(--color-bg); padding: 8px var(--space) 24px; max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
+  .menu__panel a:not(.btn) { display: flex; align-items: center; min-height: 56px; font: 500 1.375rem/1.2 var(--font-display); text-decoration: none; border-bottom: 1px solid var(--color-line); }
+  .menu__cta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+  @media (min-width: 1100px) {
+    .hdr__logo img { width: 130px; }
+    .hdr__nav { display: block; margin-right: auto; margin-left: clamp(24px, 3vw, 56px); }
+    .hdr__logo { margin-right: 0; }
+    .hdr__phone { display: inline-flex; --btn-h: 48px; padding: 0 20px; }
+    .hdr__phone-label { font-weight: 500; }
+    .hdr__phone-num { font-weight: 600; font-family: var(--font-display); letter-spacing: -0.01em; margin-left: 8px; }
+    .hdr__tel-icon, .menu { display: none; }
+  }
+</style>

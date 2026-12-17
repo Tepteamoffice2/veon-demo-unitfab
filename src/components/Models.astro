@@ -1,0 +1,190 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Img from "./Img.astro";
+import Icon from "./Icon.astro";
+import { models, fmtPrice, wa, SCALE_MIN, SCALE_MAX, NBSP, contacts } from "../data/site";
+const span = SCALE_MAX - SCALE_MIN;
+const pos = (v: number) => ((v - SCALE_MIN) / span) * 100;
+const axis: number[] = [];
+for (let v = 20; v <= 140; v += 20) axis.push(v);
+const sizesRow = "(min-width: 1024px) 0px, (min-width: 700px) 60vw, 100vw";
+const life = models.filter((m) => m.group === "life");
+const hotel = models.filter((m) => m.group === "hotel");
+const ariaScale = "Шкала площ від 10 до 140 м²: " + models.map((m) => `${m.name} — ${m.area}`).join("; ") + "; індивідуальний проєкт — 50–500 м².";
+---
+<Section id="models" rec="R-002,R-003" class="models section" label="Моделі">
+  <div class="container">
+    <div class="models__head">
+      <h2>Десять моделей від 15 до 133{NBSP}м²</h2>
+      <div class="tabs" role="tablist" aria-label="Тип моделей">
+        <button class="tab" role="tab" type="button" id="tab-life" aria-selected="true" aria-controls="models-index" data-group="life">Для життя</button>
+        <button class="tab" role="tab" type="button" id="tab-hotel" aria-selected="false" aria-controls="models-index" tabindex="-1" data-group="hotel">Для готелів</button>
+      </div>
+    </div>
+
+    <div class="scale" data-scale data-active-group="life">
+      <div class="scale__main" role="img" aria-label={ariaScale}>
+        <div class="scale__axis" aria-hidden="true">
+          {axis.map((v) => <span class="scale__tick" style={`left:${pos(v)}%`}>{v}</span>)}
+          <span class="scale__unit">м²</span>
+        </div>
+        <div class="scale__lanes" aria-hidden="true">
+          {models.map((m) => (
+            <div class:list={["mk", { "mk--range": m.to > m.from, "mk--flip": m.from >= 100 }]} data-model={m.id} data-group={m.group}
+              style={`--x:${pos(m.from)};--w:${((m.to - m.from) / span) * 100};--lane:${m.lane};--lane-js:${m.laneJs}`}>
+              <span class="mk__bar"></span>
+              <span class="mk__label">{m.name}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="scale__custom"><span class="scale__break" aria-hidden="true">//</span> до 500{NBSP}м² · індивідуальний проєкт</p>
+    </div>
+
+    <div class="idx">
+      <div class="idx__list" id="models-index" role="tabpanel" aria-labelledby="tab-life">
+        {[{ g: "life", title: "Для життя", items: life }, { g: "hotel", title: "Для готелів", items: hotel }].map((grp) => (
+          <>
+            <h3 class="idx__group" data-group-title={grp.g}>{grp.title}</h3>
+            {grp.items.map((m) => (
+              <article class="row" data-model={m.id} data-group={m.group}>
+                <div class="row__photo">
+                  {m.img
+                    ? <Img name={m.img} sizes={sizesRow} alt={`Будинок UnitFab ${m.name}`} style={`object-position:${m.pos ?? "50% 50%"}`} />
+                    : <div class="ph"><span>фото надасть UnitFab</span></div>}
+                </div>
+                <div class="row__body">
+                  <div class="row__top">
+                    <h3 class="row__name">{m.name}</h3>
+                    {m.price
+                      ? <p class="price">{m.prefix ? m.prefix + NBSP : ""}{fmtPrice(m.price)}</p>
+                      : <p class="price price--ask">ціна за запитом</p>}
+                  </div>
+                  <ul class="row__meta">
+                    <li><span class="visually-hidden">Площа: </span>{m.area}</li>
+                    {m.bedrooms && <li>{m.bedrooms}</li>}
+                    <li>{m.kind}</li>
+                  </ul>
+                  <p class="row__finish">{m.finish}</p>
+                  <div class="row__actions">
+                    <a class="link row__wa" href={wa(`Доброго дня! Цікавить модель ${m.name}.`)} target="_blank" rel="noopener">Обговорити модель<span class="visually-hidden"> {m.name} у WhatsApp</span></a>
+                    <FutureLink note="Розділ у розробці">Детальніше<span class="visually-hidden"> про {m.name}</span></FutureLink>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </>
+        ))}
+        <article class="row row--custom" data-custom>
+          <div class="row__body">
+            <div class="row__top">
+              <h3 class="row__name">Індивідуальний проєкт</h3>
+              <p class="price price--ask">50–500{NBSP}м²</p>
+            </div>
+            <p class="row__finish">Будинок під ваше завдання: площу і планування обговорюємо з менеджером.</p>
+            <div class="row__actions">
+              <a class="link row__wa" href={wa("Доброго дня! Цікавить індивідуальний проєкт.")} target="_blank" rel="noopener">Обговорити проєкт</a>
+              <FutureLink note="Розділ у розробці">Детальніше</FutureLink>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="idx__sticky" aria-hidden="true">
+        <div class="idx__frame">
+          {models.map((m) => (
+            <div class="idx__shot" data-model={m.id} data-group={m.group}>
+              {m.img
+                ? <Img name={m.img} sizes="(min-width: 1024px) 40vw, 0px" alt="" style={`object-position:${m.pos ?? "50% 50%"}`} />
+                : <div class="ph"><span>фото надасть UnitFab</span></div>}
+            </div>
+          ))}
+        </div>
+        <p class="idx__cap"><b data-cap-name>Shelter</b> <span data-cap-area>54–106 м²</span></p>
+      </aside>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .models { padding-bottom: clamp(64px, 7vw, 112px); }
+  .models__head { display: flex; flex-direction: column; gap: 24px; }
+  .tabs { display: none; }
+  :global(.js) .tabs { display: inline-flex; width: fit-content; max-width: 100%; box-shadow: inset 0 0 0 1.5px var(--color-text); border-radius: var(--radius); padding: 4px; gap: 4px; }
+  .tab { min-height: 44px; padding: 0 20px; white-space: nowrap; border: 0; background: transparent; color: var(--color-text); font: 500 1rem/1 var(--font-body); border-radius: var(--radius); cursor: pointer; transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out); }
+  .tab:hover { background: var(--color-hover-light); }
+  .tab[aria-selected="true"] { background: var(--color-text); color: var(--color-bg); }
+  .tab:active { transform: scale(.98); }
+
+  /* ---- scale ---- */
+  .scale { margin-top: clamp(32px, 4vw, 56px); }
+  .scale__main { position: relative; overflow: hidden; padding-top: 28px; border-top: 2px solid var(--color-text); }
+  .scale__axis { position: absolute; left: 0; right: 0; top: 0; height: 24px; }
+  .scale__axis::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: repeating-linear-gradient(90deg, var(--color-text) 0 1px, transparent 1px calc(100% / 13)); opacity: .6; }
+  .scale__tick { position: absolute; top: 10px; transform: translateX(-50%); font-size: .8125rem; line-height: 1; color: var(--color-muted); }
+  .scale__unit { position: absolute; right: 0; top: 10px; font-size: .8125rem; line-height: 1; color: var(--color-muted); display: none; }
+  .scale__lanes { position: relative; height: calc(5 * 44px); }
+  :global(.js) .scale__lanes { height: calc(3 * 44px); }
+  .mk { position: absolute; left: 0; top: calc(var(--lane) * 44px); width: 100%; height: 40px; transform: translateX(calc(var(--x) * 1%)); transition: transform 420ms var(--ease-out), opacity 300ms var(--ease-out); }
+  :global(.js) .mk { top: calc(var(--lane-js) * 44px); }
+  .mk__bar { position: absolute; left: 0; top: 4px; width: max(10px, calc(var(--w) * 1%)); height: 10px; background: var(--color-text); border-radius: var(--radius); transition: background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); box-shadow: 0 0 0 0 var(--color-accent); }
+  .mk__label { position: absolute; left: 0; top: 18px; font: 500 .8125rem/1.1 var(--font-body); white-space: nowrap; padding: 4px 8px 4px 0; border-radius: var(--radius); transition: background-color 200ms var(--ease-out); }
+  .mk--flip .mk__label { left: auto; right: calc(100% - max(10px, var(--w) * 1%)); padding: 4px 0 4px 8px; text-align: right; }
+  .mk--flip .mk__label { left: auto; }
+  .mk.is-active .mk__bar { background: var(--color-text); box-shadow: 0 0 0 3px var(--color-accent); }
+  .mk.is-active .mk__label { background: var(--color-accent); padding: 4px 8px; font-weight: 600; }
+  .mk.is-out { opacity: 0; pointer-events: none; transform: translateX(calc(var(--x) * 1% - 6%)); }
+  .scale__custom { margin-top: 12px; display: flex; align-items: center; gap: 12px; font-size: var(--fs-small); color: var(--color-muted); }
+  .scale__break { font: 500 1rem/1 var(--font-display); letter-spacing: -0.1em; color: var(--color-text); }
+
+  /* ---- index ---- */
+  .idx { margin-top: clamp(32px, 4vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .idx__list { min-width: 0; }
+  .idx__group { font-size: var(--fs-small); font-weight: 500; letter-spacing: 0; color: var(--color-muted); padding: 24px 0 8px; font-family: var(--font-body); }
+  .idx__group:first-child { padding-top: 0; }
+  :global(.js) .idx__group { display: none; }
+  .row { display: grid; gap: 16px; padding-block: 24px; border-top: 1px solid var(--color-line); transition: opacity 220ms var(--ease-out); }
+  .row:first-of-type { border-top: 0; }
+  .row[hidden] { display: none; }
+  .row.is-leaving { opacity: 0; }
+  .row__photo { aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-placeholder); }
+  .row__photo :global(img), .idx__shot :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ph { width: 100%; height: 100%; display: grid; place-items: center; background: var(--color-placeholder); color: var(--color-muted); font-size: var(--fs-small); text-align: center; padding: 16px; }
+  .row__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .row__name { font-size: var(--fs-h3); }
+  .row__meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 12px; font-size: var(--fs-text); }
+  .row__meta li { position: relative; }
+  .row__finish { margin-top: 8px; color: var(--color-muted); font-size: var(--fs-small); }
+  .row__actions { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
+  .row__wa { display: inline-flex; align-items: center; min-height: 44px; }
+  .row--custom { border-top: 1px solid var(--color-text); }
+  .idx__sticky { display: none; }
+
+  @media (max-width: 699px) {
+    .mk:not(.is-active) .mk__label { display: none; }
+  }
+  @media (min-width: 700px) {
+    .models__head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; }
+    .scale__unit { display: block; }
+  }
+  @media (min-width: 1024px) {
+    .idx { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .idx__list { grid-column: 1 / span 7; }
+    .row { grid-template-columns: minmax(0, 1fr); padding-block: 28px; cursor: default; }
+    .row__photo { display: none; }
+    .row::before { content: ""; position: absolute; }
+    .row { position: relative; }
+    .row.is-active .row__name { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--color-accent); text-underline-offset: 8px; }
+    .idx__sticky { display: block; grid-column: 8 / span 5; position: sticky; top: calc(var(--header-h) + 24px); align-self: start; }
+    .idx__frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-placeholder); }
+    .idx__shot { position: absolute; inset: 0; opacity: 0; transition: opacity 280ms var(--ease-out); }
+    .idx__shot.is-active { opacity: 1; }
+    .idx__shot[hidden] { display: none; }
+    .idx__cap { margin-top: 12px; display: flex; gap: 12px; align-items: baseline; font-size: var(--fs-small); color: var(--color-muted); }
+    .idx__cap b { font: 600 1.125rem/1 var(--font-display); color: var(--color-text); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mk, .row, .idx__shot { transition: none; }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, BASE } from "../data/site";
+---
+<footer class="ftr on-dark">
+  <div class="container ftr__in">
+    <div class="ftr__brand">
+      <a href="#top" class="ftr__logo" aria-label="UnitFab — на початок сторінки"><img src={`${BASE}/img/logo-white.svg`} width="301" height="78" alt="UnitFab" /></a>
+      <p class="muted small">Префаб-будинки заводської готовності. Київ і область.</p>
+    </div>
+    <ul class="ftr__channels">
+      <li><a class="link" href={`tel:${contacts.phoneMain.tel}`}>{contacts.phoneMain.full}</a> <span class="muted small">консультація</span></li>
+      <li><a class="link" href={`tel:${contacts.phonePartner.tel}`}>{contacts.phonePartner.full}</a> <span class="muted small">співпраця</span></li>
+      <li><a class="link" href={contacts.whatsapp} target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a class="link" href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+    </ul>
+    <ul class="ftr__legal">
+      <li><FutureLink note="Розділ у розробці">Реквізити</FutureLink></li>
+      <li><FutureLink note="Розділ у розробці">Політика конфіденційності</FutureLink></li>
+      <li class="ftr__lang"><FutureLink note="Розділ у розробці">EN</FutureLink><FutureLink note="Розділ у розробці">RU</FutureLink></li>
+    </ul>
+  </div>
+  <div class="container ftr__bar"><p class="muted small">© UnitFab</p></div>
+</footer>
+
+<style>
+  .ftr { padding-block: clamp(48px, 6vw, 80px) 24px; }
+  .ftr__in { display: grid; gap: 32px; }
+  .ftr__logo { display: inline-block; margin-bottom: 16px; }
+  .ftr__logo img { width: 140px; height: auto; }
+  .ftr__channels { display: grid; gap: 4px; }
+  .ftr__channels li, .ftr__legal li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; min-height: 44px; }
+  .ftr__channels a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ftr__lang { gap: 20px !important; }
+  .ftr__bar { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--color-line-dark); }
+  @media (min-width: 900px) {
+    .ftr__in { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+  @media (max-width: 767px) { .ftr { padding-bottom: 96px; } }
+</style>

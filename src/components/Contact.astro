@@ -1,0 +1,62 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts, models } from "../data/site";
+---
+<Section id="contact" rec="R-004" class="contact on-sky section" label="Контакти">
+  <div class="container contact__in">
+    <div class="contact__main">
+      <h2>Обговоримо вашу модель</h2>
+      <p class="contact__lead">Подзвоніть або напишіть — менеджер підкаже модель, оздоблення і строк.</p>
+      <a class="contact__phone fig" href={`tel:${contacts.phoneMain.tel}`}>{contacts.phoneMain.label}</a>
+      <div class="contact__btns">
+        <a class="btn btn--line btn--lg" href={contacts.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} class="icon" />WhatsApp</a>
+        <a class="btn btn--line btn--lg" href={`mailto:${contacts.email}`}><Icon name="mail" size={20} class="icon" />{contacts.email}</a>
+      </div>
+      <p class="contact__partner">Співпраця з готелями: <a class="link" href={`tel:${contacts.phonePartner.tel}`}>{contacts.phonePartner.label}</a></p>
+    </div>
+
+    <div class="form" role="group" aria-labelledby="form-title">
+      <h3 id="form-title">Залишити заявку</h3>
+      <div class="field">
+        <label for="f-name">Ім'я</label>
+        <input id="f-name" type="text" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="f-phone">Телефон</label>
+        <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="+380" />
+      </div>
+      <div class="field">
+        <label for="f-model">Модель <span class="muted">(необов'язково)</span></label>
+        <input id="f-model" type="text" list="f-models" autocomplete="off" />
+        <datalist id="f-models">{models.map((m) => <option value={m.name} />)}</datalist>
+      </div>
+      <span class="btn btn--lg form__submit" role="button" aria-disabled="true" tabindex="0" aria-describedby="form-hint">Надіслати заявку</span>
+      <p class="form__hint small" id="form-hint">Онлайн-заявка з'явиться в повній версії сайту. Поки що — дзвінок або WhatsApp.</p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .contact__in { display: grid; gap: 48px; }
+  .contact h2 { max-width: 12em; }
+  .contact__lead { margin-top: 16px; max-width: 28em; }
+  .contact__phone { display: inline-block; margin-top: 32px; font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem); color: var(--color-text); text-decoration: none; border-bottom: 3px solid var(--color-text); padding-bottom: 4px; transition: border-color 160ms var(--ease-out), opacity 160ms var(--ease-out); }
+  .contact__phone:hover { opacity: .82; }
+  .contact__btns { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact__partner { margin-top: 24px; }
+  .form { background: var(--color-surface); color: var(--color-text); padding: clamp(24px, 3vw, 40px); border-radius: var(--radius); display: grid; gap: 20px; align-content: start; }
+  .form :focus-visible { outline-color: var(--color-focus); }
+  .field { display: grid; gap: 8px; }
+  .field label { font-weight: 500; font-size: var(--fs-small); }
+  .field input { height: 52px; padding: 0 16px; font: 400 1.0625rem/1 var(--font-body); color: var(--color-text); background: var(--color-surface); border: 0; box-shadow: inset 0 0 0 1.5px var(--color-muted); border-radius: var(--radius); width: 100%; }
+  .field input:hover { box-shadow: inset 0 0 0 1.5px var(--color-text); }
+  .field input:focus-visible { box-shadow: inset 0 0 0 2px var(--color-link); outline-offset: 2px; }
+  .form__submit { width: 100%; }
+  .form__hint { color: var(--color-muted); }
+  @media (min-width: 1024px) {
+    .contact__in { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+    .contact__main { grid-column: 1 / span 7; }
+    .form { grid-column: 9 / span 4; }
+  }
+</style>

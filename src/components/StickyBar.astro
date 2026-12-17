@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<div class="sbar" data-sbar data-rec="R-004" role="region" aria-label="Швидкий зв'язок">
+  <a class="btn" href={`tel:${contacts.phoneMain.tel}`}><Icon name="phone" size={18} class="icon" />Подзвонити</a>
+  <a class="btn btn--line" href={contacts.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} class="icon" />WhatsApp</a>
+</div>
+
+<style>
+  .sbar { display: none; }
+  :global(.js) .sbar { display: grid; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px var(--space) calc(12px + env(safe-area-inset-bottom)); background: var(--color-graphite); color: var(--color-on-graphite); transform: translateY(110%); transition: transform 280ms var(--ease-out); }
+  :global(.js) .sbar.is-shown { transform: none; }
+  .sbar .btn--line:hover { background: var(--color-hover-dark); }
+  .sbar :focus-visible { outline-color: var(--color-accent); }
+  @media (min-width: 768px) { :global(.js) .sbar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .sbar { transition: none; } }
+</style>

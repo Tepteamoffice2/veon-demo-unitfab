@@ -1,0 +1,51 @@
+---
+import Section from "./Section.astro";
+import Img from "./Img.astro";
+import Icon from "./Icon.astro";
+import { contacts, wa, NBSP } from "../data/site";
+const objects = ["Botan", "Ulis", "Obriy", "Villa Beykush", "Mahiya Vitriv", "Tvii Vsesvit", "Hytte Lviv"];
+---
+<Section id="hotels" class="hotels section" label="Для готелів">
+  <div class="container">
+    <h2>Будинки, у яких уже ночують гості</h2>
+    <div class="hotels__grid">
+      <figure class="hotels__fig">
+        <Img name="hotel" sizes="(min-width: 1024px) 66vw, 100vw" alt="Чорний готельний будиночок UnitFab серед сосен, Hytte Lviv" style="object-position: 50% 60%" />
+        <figcaption>Hytte Lviv — діючий готельний об'єкт</figcaption>
+      </figure>
+      <div class="hotels__side">
+        <p class="hotels__lead">Моделі для готелів і глемпінгів: Imagine 15, Shayan 27, Escape 30, Barn 38 — 38, L1 — 49{NBSP}м². Повне оздоблення, ціна фіксується в договорі.</p>
+        <ul class="hotels__list">
+          {objects.map((o) => <li><h3>{o}</h3></li>)}
+        </ul>
+        <p class="hotels__regions small muted">Київщина, Полтавщина, Миколаївщина, Карпати, Львівщина</p>
+        <div class="hotels__cta">
+          <a class="btn btn--lg" href={`tel:${contacts.phonePartner.tel}`}><Icon name="phone" size={20} class="icon" />Обговорити співпрацю<span class="visually-hidden">, {contacts.phonePartner.label}</span></a>
+          <a class="link" href={wa("Доброго дня! Цікавить співпраця щодо готельних будинків UnitFab.")} target="_blank" rel="noopener">Написати у WhatsApp</a>
+        </div>
+        <p class="small muted hotels__tel">Співпраця: <a class="link" href={`tel:${contacts.phonePartner.tel}`}>{contacts.phonePartner.label}</a></p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .hotels { padding-top: clamp(48px, 6vw, 96px); }
+  .hotels__grid { margin-top: clamp(32px, 4vw, 64px); display: grid; gap: 40px; }
+  .hotels__fig { margin: 0; }
+  .hotels__fig :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .hotels__fig figcaption { margin-top: 12px; font-size: var(--fs-small); color: var(--color-muted); }
+  .hotels__lead { font-size: var(--fs-text); max-width: 32em; }
+  .hotels__list { margin-top: 32px; }
+  .hotels__list li { border-bottom: 1px solid var(--color-line); padding: 12px 0; }
+  .hotels__list h3 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem); line-height: 1.1; }
+  .hotels__regions { margin-top: 16px; }
+  .hotels__cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
+  .hotels__tel { margin-top: 16px; }
+  @media (min-width: 1024px) {
+    .hotels__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .hotels__fig { grid-column: 1 / span 8; }
+    .hotels__fig :global(img) { aspect-ratio: 3 / 2; }
+    .hotels__side { grid-column: 9 / span 4; }
+  }
+</style>
